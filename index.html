@@ -1430,7 +1430,7 @@ if ('serviceWorker' in navigator) {
 
   var state = { type: 'house' };
 
-  function round10(n){ return Math.round(n / 10) * 10; }
+  function round10(n){ return Math.round(n / 10 + 1e-9) * 10; }
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function clampArea(v){
     v = parseInt(v, 10);
