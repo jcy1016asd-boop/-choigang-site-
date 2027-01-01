@@ -86,7 +86,7 @@
   --max:980px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html,body{margin:0;padding:0}
 body{
   background:var(--navy);
@@ -148,6 +148,12 @@ button{font-family:inherit}
 .btn-direct small{font-size:15.5px;color:#E3E9F0}
 .btn-direct b{font-size:21px}
 .btn-direct:active{transform:translateY(2px);background:rgba(248,249,251,.18)}
+.btn-calc{grid-column:1/-1;justify-content:space-between;padding:10px 16px;background:rgba(217,142,43,.14);border:2px solid var(--amber);color:var(--white)}
+.btn-calc .txt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.2}
+.btn-calc b{font-size:21px;color:var(--amber-hi)}
+.btn-calc small{margin-top:3px;font-size:13.5px;font-weight:700;color:var(--body-text)}
+.btn-calc .arr{flex:none;font-family:var(--display);font-weight:400;font-size:24px;line-height:1;color:var(--amber-hi)}
+.btn-calc:active{transform:translateY(2px);background:rgba(217,142,43,.24)}
 
 /* ── 신뢰 숫자 바 ── */
 .trust{background:var(--navy-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -287,6 +293,88 @@ button{font-family:inherit}
 .sum-hint{margin:12px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .sum-hint a{display:inline-block;padding:6px 2px;color:var(--amber-hi);font-weight:800;text-underline-offset:3px}
 
+/* ── 30초 참고 견적 계산기 ── */
+#calculator{scroll-margin-top:12px}
+.calc{display:grid;gap:22px;padding:18px 16px 16px;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:8px;background:var(--navy-mid);box-shadow:0 10px 30px rgba(3,10,18,.35)}
+.calc-step .qlabel{margin-bottom:10px}
+.calc-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:700px){.calc-types{grid-template-columns:repeat(4,1fr)}}
+.situ{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:104px;padding:12px 12px 11px;border-radius:8px;border:1.5px solid rgba(248,249,251,.3);background:var(--plate);color:var(--white);font-family:inherit;text-align:left;cursor:pointer;transition:background .12s ease,border-color .12s ease,transform .07s ease}
+.situ:active{transform:scale(.98)}
+.situ-ico{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:3px;border-radius:6px;background:rgba(217,142,43,.16);color:var(--amber-hi)}
+.situ-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.situ-t{font-size:15.5px;font-weight:800;line-height:1.3;color:var(--white)}
+.situ-s{font-size:12.5px;font-weight:600;line-height:1.35;color:var(--faint)}
+.situ[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+.situ[aria-pressed="true"] .situ-t{color:var(--navy-deep)}
+.situ[aria-pressed="true"] .situ-s{color:#3A2A0E}
+.situ[aria-pressed="true"] .situ-ico{background:rgba(11,23,37,.14);color:var(--navy-deep)}
+.calc-preview{margin:0 0 16px}
+.calc-preview-lbl{margin:0 0 8px;font-size:14.5px;font-weight:800;line-height:1.4;color:var(--amber)}
+.calc-preview-lbl small{font-size:12.5px;font-weight:600;color:var(--faint)}
+.calc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.calc-pchip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:8px 12px;border-radius:8px;border:1.5px solid rgba(217,142,43,.55);background:rgba(217,142,43,.08);color:var(--white);font-family:inherit;line-height:1.3;text-align:left;cursor:pointer;transition:background .12s ease,transform .07s ease}
+.calc-pchip span{font-size:13.5px;font-weight:800;color:var(--white)}
+.calc-pchip b{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.01em;color:var(--amber-hi)}
+.calc-pchip:active{transform:scale(.97);background:rgba(217,142,43,.2)}
+.calc-preview-note{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--faint)}
+.calc-area-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.calc-area-out{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;color:var(--amber-hi);letter-spacing:.01em}
+.calc-area-hint{font-size:13.5px;font-weight:600;color:var(--faint)}
+.calc-range{display:block;width:100%;height:48px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.calc-range::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--amber) 0 var(--fill,16%),rgba(248,249,251,.18) var(--fill,16%) 100%)}
+.calc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:var(--amber-hi);border:3px solid var(--navy-deep);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.calc-range::-moz-range-track{height:10px;border-radius:999px;background:rgba(248,249,251,.18)}
+.calc-range::-moz-range-progress{height:10px;border-radius:999px;background:var(--amber)}
+.calc-range::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--amber-hi);border:3px solid var(--navy-deep)}
+.calc-scale{display:flex;justify-content:space-between;margin:0 2px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.calc-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.calc-q{min-height:44px;padding:8px 16px;font-size:15px;border-radius:999px}
+.calc-opts{display:grid;gap:8px}
+@media (min-width:640px){.calc-opts{grid-template-columns:1fr 1fr}}
+.calc-opt{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 12px;border:1.5px solid rgba(248,249,251,.32);border-radius:6px;background:var(--plate);cursor:pointer;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--white);transition:border-color .12s ease,background .12s ease}
+.calc-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.calc-box{flex:none;width:24px;height:24px;border-radius:4px;border:2px solid rgba(248,249,251,.55);background:var(--navy-deep);display:flex;align-items:center;justify-content:center}
+.calc-box::after{content:"";width:12px;height:7px;border-left:3px solid var(--navy-deep);border-bottom:3px solid var(--navy-deep);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.calc-opt input:checked + .calc-box{background:var(--amber);border-color:var(--amber)}
+.calc-opt input:checked + .calc-box::after{opacity:1}
+.calc-opt input:focus-visible + .calc-box{outline:3px solid var(--amber-hi);outline-offset:2px}
+.calc-opt.is-on{border-color:var(--amber);background:rgba(217,142,43,.14)}
+.calc-opt:has(input:checked){border-color:var(--amber);background:rgba(217,142,43,.14)}
+.calc-opt.is-emph{border-color:rgba(217,142,43,.75);background:rgba(217,142,43,.09)}
+.calc-opt.is-emph.is-on{border-color:var(--amber);background:rgba(217,142,43,.2)}
+.calc-opt.is-emph:has(input:checked){border-color:var(--amber);background:rgba(217,142,43,.2)}
+.calc-opt.is-emph .calc-opt-t::after{content:"철거 시 확인";display:inline-block;margin-left:6px;padding:2px 6px;border-radius:3px;background:var(--amber);color:var(--navy-deep);font-size:11.5px;font-weight:800;line-height:1.3;vertical-align:2px;white-space:nowrap}
+.calc-result{margin-top:2px;padding:16px;border:1.5px dashed rgba(217,142,43,.75);border-radius:8px;background:var(--navy-deep)}
+@keyframes calcFlash{0%{box-shadow:0 0 0 0 rgba(217,142,43,.75)}100%{box-shadow:0 0 0 10px rgba(217,142,43,0)}}
+.calc-result.flash{animation:calcFlash .55s ease-out}
+.calc-safe{margin-top:16px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--navy-deep)}
+.calc-safe-t{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.01em;color:var(--amber)}
+.calc-safe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc-safe li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:12px 4px 10px;border:1px solid rgba(217,142,43,.45);border-radius:6px;background:var(--plate);text-align:center;font-size:12.5px;font-weight:800;line-height:1.35;color:var(--white);word-break:keep-all}
+.calc-safe li:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-11px;z-index:2;width:14px;transform:translateY(-50%);background:var(--navy-deep);font-family:var(--display);font-weight:400;font-size:13px;line-height:1;text-align:center;color:var(--amber-hi)}
+.calc-safe .sn{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber);color:var(--navy-deep);font-family:var(--display);font-weight:400;font-size:16px;line-height:1}
+@media (min-width:600px){.calc-safe li{flex-direction:row;justify-content:center;gap:8px;padding:12px 10px;font-size:14.5px}}
+.calc-res-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:.01em;line-height:1.45;color:var(--amber)}
+.calc-res-title small{font-size:13px;font-weight:600;color:var(--muted)}
+.calc-amount{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(30px,8.2vw,42px);line-height:1.15;letter-spacing:-.01em;color:var(--white);white-space:nowrap}
+.calc-amount .num{color:var(--amber-hi)}
+.calc-amount .wave{margin:0 .12em;font-size:.62em;color:var(--muted);vertical-align:.14em}
+.calc-res-cond{margin:8px 0 0;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--white)}
+.calc-fine{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.calc-fine.warn{color:var(--amber-hi);font-weight:700}
+.calc-slate{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:rgba(217,142,43,.12);font-size:13.5px;font-weight:600;line-height:1.55;color:var(--white)}
+.calc-cta{display:grid;gap:10px;margin-top:14px}
+@media (min-width:560px){.calc-cta{grid-template-columns:1fr 1fr}}
+.calc-sms,.calc-tel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:800;font-size:16.5px;line-height:1.2;text-align:center;transition:transform .08s ease}
+.calc-sms{background:var(--amber);color:var(--navy-deep);box-shadow:0 5px 0 #8A5510}
+.calc-sms:active{transform:translateY(3px);box-shadow:0 2px 0 #8A5510}
+.calc-tel{border:2px solid rgba(248,249,251,.85);background:rgba(248,249,251,.08);color:var(--white)}
+.calc-tel b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.01em}
+.calc-tel:active{transform:translateY(2px);background:rgba(248,249,251,.18)}
+.calc-jump{margin:-10px 0 20px;font-size:15.5px;font-weight:700;line-height:1.5}
+.calc-jump a{color:var(--amber-hi);text-underline-offset:3px}
+
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:var(--white);color:var(--navy-deep);font-size:15.5px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,16px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -353,6 +441,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
 
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  html{scroll-behavior:auto}
 }
 </style>
 
@@ -514,6 +603,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
     <div class="cta">
       <a class="btn btn-call" href="tel:1588-2862"><b>1588-2862</b><small>무료 상담</small></a>
       <a class="btn btn-direct" href="tel:010-7404-7690"><small>직통</small><b>010-7404-7690</b></a>
+      <a class="btn btn-calc" href="#calculator"><span class="txt"><b>30초 참고 견적 계산기</b><small>눌러서 예상 금액 바로 보기</small></span><span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -679,10 +769,106 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
   </div>
 </section>
 
-<section class="sec seam" id="regions" aria-labelledby="h-regions">
+<section class="sec seam" id="calculator" aria-labelledby="h-calculator">
   <div class="in">
     <div class="sec-head">
       <p class="sec-no">05</p>
+      <h2 id="h-calculator">30초 참고 견적 계산기</h2>
+      <p class="sec-lead">어떤 상황인지 고르고 평수·현장 조건만 톡톡 누르면 참고 예상 금액 범위를 바로 보여 드립니다. 실제 금액은 무료 방문견적 후 확정됩니다.</p>
+    </div>
+
+    <div class="calc-preview" aria-labelledby="calcPreviewLbl">
+      <p class="calc-preview-lbl" id="calcPreviewLbl">예시 참고 범위 <small>조건 선택 전 기준 · 예시 안내용</small></p>
+      <div class="calc-chips" role="group" aria-labelledby="calcPreviewLbl">
+        <button type="button" class="calc-pchip" data-type="house" data-area="30"><span>주택·시골집 30평</span><b>750만~1,140만</b></button>
+        <button type="button" class="calc-pchip" data-type="shop" data-area="20"><span>상가·카페 20평</span><b>260만~440만</b></button>
+        <button type="button" class="calc-pchip" data-type="shed" data-area="25"><span>창고·비닐하우스 25평</span><b>250만~450만</b></button>
+      </div>
+      <p class="calc-preview-note">※ 위 금액은 현장 조건을 넣지 않은 예시이며 실제 금액이 아닙니다. 칩을 누르면 아래 계산기에 그대로 적용됩니다.</p>
+    </div>
+
+    <div class="calc" id="calc">
+      <div class="calc-step">
+        <p class="qlabel" id="calcTypeLbl"><span class="qn" aria-hidden="true">1</span> 어떤 상황이세요? <small>누르면 유형과 기본 평수가 자동 선택됩니다</small></p>
+        <div class="calc-types" role="group" aria-labelledby="calcTypeLbl" id="calcTypes">
+          <button type="button" class="situ" aria-pressed="true" data-type="house" data-area="30">
+            <span class="situ-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
+            <span class="situ-t">시골집·빈집 철거</span>
+            <span class="situ-s">주택·시골집·빈집 · 기본 30평</span>
+          </button>
+          <button type="button" class="situ" aria-pressed="false" data-type="shop" data-area="20">
+            <span class="situ-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14l1.5 5H3.5L5 4z"/><path d="M4.5 9v11h15V9"/><path d="M9.5 20v-6h5v6"/></svg></span>
+            <span class="situ-t">가게·상가 원상복구</span>
+            <span class="situ-s">상가·사무실 원상복구 · 기본 20평</span>
+          </button>
+          <button type="button" class="situ" aria-pressed="false" data-type="shed" data-area="25">
+            <span class="situ-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/></svg></span>
+            <span class="situ-t">창고·비닐하우스 정리</span>
+            <span class="situ-s">창고·비닐하우스 · 기본 25평</span>
+          </button>
+          <button type="button" class="situ" aria-pressed="false" data-type="clean" data-area="20">
+            <span class="situ-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+            <span class="situ-t">유품정리·특수청소</span>
+            <span class="situ-s">유품정리·특수청소 · 기본 20평</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="calc-step">
+        <label class="qlabel" for="calcArea"><span class="qn" aria-hidden="true">2</span> 면적은 몇 평인가요? <small>슬라이더를 좌우로 움직여 보세요</small></label>
+        <div class="calc-area-row">
+          <output class="calc-area-out" id="calcAreaOut" for="calcArea">20평</output>
+          <span class="calc-area-hint">5평 ~ 100평</span>
+        </div>
+        <input class="calc-range" id="calcArea" type="range" min="5" max="100" step="1" value="20" aria-label="면적(평)" aria-valuetext="20평">
+        <div class="calc-scale" aria-hidden="true"><span>5평</span><span>100평</span></div>
+        <div class="calc-quick" role="group" aria-label="평수 빠른 선택" id="calcQuick">
+          <button type="button" class="chip calc-q" aria-pressed="false" data-area="10">10평</button>
+          <button type="button" class="chip calc-q" aria-pressed="true" data-area="20">20평</button>
+          <button type="button" class="chip calc-q" aria-pressed="false" data-area="30">30평</button>
+          <button type="button" class="chip calc-q" aria-pressed="false" data-area="50">50평</button>
+        </div>
+      </div>
+
+      <div class="calc-step">
+        <p class="qlabel" id="calcCondLbl"><span class="qn" aria-hidden="true">3</span> 현장 조건 <small>해당하는 것 모두 선택</small></p>
+        <div class="calc-opts" role="group" aria-labelledby="calcCondLbl" id="calcOpts">
+          <label class="calc-opt" data-key="waste"><input type="checkbox" value="waste"><span class="calc-box" aria-hidden="true"></span><span class="calc-opt-t">폐기물·짐이 많음</span></label>
+          <label class="calc-opt" data-key="access"><input type="checkbox" value="access"><span class="calc-box" aria-hidden="true"></span><span class="calc-opt-t">진입로 좁음(수작업·소형장비)</span></label>
+          <label class="calc-opt" data-key="slate"><input type="checkbox" value="slate"><span class="calc-box" aria-hidden="true"></span><span class="calc-opt-t">슬레이트·지붕 포함</span></label>
+          <label class="calc-opt" data-key="floors"><input type="checkbox" value="floors"><span class="calc-box" aria-hidden="true"></span><span class="calc-opt-t">2층 이상·층수 있음</span></label>
+        </div>
+      </div>
+
+      <div class="calc-result" id="calcResult">
+        <p class="calc-res-title">참고 예상 범위 <small>(무료 방문견적 전 참고용)</small></p>
+        <p class="calc-amount" aria-live="polite"><span class="num" id="calcMin">500</span>만<span class="wave">~</span><span class="num" id="calcMax">760</span>만 원</p>
+        <p class="calc-res-cond" id="calcResCond">시골집·빈집 철거 · 20평</p>
+        <p class="calc-fine warn">※ 참고용 예상 범위이며, 실제 금액은 현장 무료 방문견적 후 확정됩니다.</p>
+        <p class="calc-fine">※ 부가세 포함 기준이며, 해체신고비·폐기물 처리비 등 세부 항목과 현장 여건에 따른 비용은 방문견적 때 별도 협의됩니다.</p>
+        <p class="calc-slate" id="calcSlate" hidden>※ 슬레이트 지붕은 전문 해체·지정 폐기물 처리 절차가 필요해 현장 확인 후 정밀 견적이 필요합니다.</p>
+        <div class="calc-cta">
+          <a class="calc-sms" id="calcSms" href="sms:01074047690">이 조건으로 문자 문의</a>
+          <a class="calc-tel" href="tel:1588-2862"><b>1588-2862</b> 바로 상담</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-safe" aria-label="3단계 안심 확인">
+      <p class="calc-safe-t">진행은 이렇게 3단계로 안심 확인</p>
+      <ol>
+        <li><span class="sn" aria-hidden="true">1</span><span>현장 사진 공유</span></li>
+        <li><span class="sn" aria-hidden="true">2</span><span>올바로 폐기물 처리증 확인</span></li>
+        <li><span class="sn" aria-hidden="true">3</span><span>깔끔 마감 후 정산</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="regions" aria-labelledby="h-regions">
+  <div class="in">
+    <div class="sec-head">
+      <p class="sec-no">06</p>
       <h2 id="h-regions">전국 출장 권역 안내</h2>
       <p class="sec-lead">전국 어디든 직접 찾아가 무료로 방문견적을 드립니다. 아래는 자주 찾는 권역이며, 목록에 없는 지역도 편하게 문의해 주세요.</p>
     </div>
@@ -717,10 +903,10 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
   </div>
 </section>
 
-<section class="sec alt" id="faq" aria-labelledby="h-faq">
+<section class="sec seam" id="faq" aria-labelledby="h-faq">
   <div class="in">
     <div class="sec-head">
-      <p class="sec-no">06</p>
+      <p class="sec-no">07</p>
       <h2 id="h-faq">자주 묻는 질문</h2>
       <p class="sec-lead">철거 비용부터 해체신고·폐기물 처리까지, 자주 묻는 질문을 모았습니다.</p>
     </div>
@@ -756,7 +942,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
 <section class="sec partner" id="partner" aria-labelledby="h-partner">
   <div class="in">
     <div class="sec-head">
-      <p class="sec-no">07</p>
+      <p class="sec-no">08</p>
       <h2 id="h-partner">전국 파트너·협력업체 모집</h2>
       <p class="sec-lead">부동산 · 건축사사무소 · 시공사와 함께 일할 파트너를 전국에서 찾습니다.</p>
     </div>
@@ -776,13 +962,14 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
   </div>
 </section>
 
-<section class="sec seam" id="quote" aria-labelledby="h-quote">
+<section class="sec alt" id="quote" aria-labelledby="h-quote">
   <div class="in">
     <div class="sec-head">
-      <p class="sec-no">08</p>
+      <p class="sec-no">09</p>
       <h2 id="h-quote">간단 견적 체크리스트</h2>
       <p class="sec-lead">눌러서 고르기만 하면, 문자·전화로 보낼 요약 한 줄을 만들어 드립니다.</p>
     </div>
+    <p class="calc-jump"><a href="#calculator">예상 금액이 먼저 궁금하면 → 30초 참고 견적 계산기</a></p>
 
     <div class="form">
       <div class="grp" role="group" aria-labelledby="lbl-type">
@@ -1201,6 +1388,144 @@ if ('serviceWorker' in navigator) {
     }
   } catch (e) {}
   render();
+})();
+</script>
+
+<script>
+/* ── 30초 참고 견적 계산기 ── */
+(function(){
+  'use strict';
+  var root = document.getElementById('calculator');
+  if (!root) return;
+
+  /* 유형별 평당 참고 단가(만원)와 최소 하한선 */
+  var TYPES = {
+    house: { label:'시골집·빈집 철거', min:25, max:38, floor:150 },
+    shop:  { label:'가게·상가 원상복구', min:13, max:22, floor:100 },
+    shed:  { label:'창고·비닐하우스 정리', min:10, max:18, floor:80 },
+    clean: { label:'유품정리·특수청소', min:8, max:15, floor:50 }
+  };
+  /* 현장 조건별 가중치 */
+  var CONDS = {
+    waste:  { rate:0.20, sms:'폐기물·짐이 많음' },
+    access: { rate:0.15, sms:'진입로 좁음(수작업·소형장비)' },
+    slate:  { rate:0.25, sms:'슬레이트·지붕 포함' },
+    floors: { rate:0.15, sms:'2층 이상·층수 있음' }
+  };
+
+  var situBtns = Array.prototype.slice.call(root.querySelectorAll('.situ[data-type]'));
+  var previewChips = Array.prototype.slice.call(root.querySelectorAll('.calc-pchip[data-type]'));
+  var area = document.getElementById('calcArea');
+  var areaOut = document.getElementById('calcAreaOut');
+  var quickBtns = Array.prototype.slice.call(root.querySelectorAll('.calc-q'));
+  var optInputs = Array.prototype.slice.call(root.querySelectorAll('.calc-opt input[type="checkbox"]'));
+  var minEl = document.getElementById('calcMin');
+  var maxEl = document.getElementById('calcMax');
+  var condEl = document.getElementById('calcResCond');
+  var slateEl = document.getElementById('calcSlate');
+  var smsEl = document.getElementById('calcSms');
+  var resultEl = document.getElementById('calcResult');
+  var slateLabel = root.querySelector('.calc-opt[data-key="slate"]');
+  if (!area || !areaOut || !minEl || !maxEl) return;
+
+  var state = { type: 'house' };
+
+  function round10(n){ return Math.round(n / 10) * 10; }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function clampArea(v){
+    v = parseInt(v, 10);
+    if (isNaN(v)) v = 20;
+    return Math.max(5, Math.min(100, v));
+  }
+  function rangeOf(type, p, mult){
+    var t = TYPES[type] || TYPES.house;
+    var lo = round10(Math.max(t.min * p, t.floor) * mult);
+    var hi = round10(Math.max(t.max * p, t.floor) * mult);
+    if (hi < lo) hi = lo;
+    return { lo: lo, hi: hi };
+  }
+  function multNow(){
+    var m = 1;
+    optInputs.forEach(function(inp){
+      if (inp.checked && CONDS[inp.value]) m += CONDS[inp.value].rate;
+    });
+    return m;
+  }
+  function flashResult(){
+    if (!resultEl || !resultEl.classList) return;
+    resultEl.classList.remove('flash');
+    /* 강제 리플로우로 애니메이션 재시작 */
+    void resultEl.offsetWidth;
+    resultEl.classList.add('flash');
+  }
+  function render(flash){
+    var t = TYPES[state.type] || TYPES.house;
+    var p = clampArea(area.value);
+    if (String(p) !== area.value) area.value = p;
+    var mult = multNow();
+    var r = rangeOf(state.type, p, mult);
+    var picked = [];
+    optInputs.forEach(function(inp){
+      if (inp.checked && CONDS[inp.value]) picked.push(CONDS[inp.value].sms);
+      var lb = inp.parentNode;
+      if (lb && lb.classList) lb.classList.toggle('is-on', inp.checked);
+    });
+
+    areaOut.textContent = p + '평';
+    area.setAttribute('aria-valuetext', p + '평');
+    area.style.setProperty('--fill', ((p - 5) / 95 * 100) + '%');
+
+    situBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === state.type ? 'true' : 'false');
+    });
+    quickBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', parseInt(b.getAttribute('data-area'), 10) === p ? 'true' : 'false');
+    });
+
+    minEl.textContent = fmt(r.lo);
+    maxEl.textContent = fmt(r.hi);
+
+    var cond = t.label + ' · ' + p + '평';
+    if (picked.length) cond += ' · 조건 ' + picked.length + '개 반영';
+    condEl.textContent = cond;
+
+    var slateOn = false;
+    optInputs.forEach(function(inp){ if (inp.value === 'slate' && inp.checked) slateOn = true; });
+    slateEl.hidden = !slateOn;
+    if (slateLabel) slateLabel.classList.toggle('is-emph', state.type !== 'clean');
+
+    /* 문자 문의 링크: 유형·평수·조건·참고 범위 자동 입력 */
+    var body = '[최강미래철거 견적문의] ' + t.label + ' / ' + p + '평';
+    if (picked.length) body += ' / 조건: ' + picked.join(', ');
+    body += ' / 참고 예상범위: ' + fmt(r.lo) + '만~' + fmt(r.hi) + '만원 (홈페이지 계산기 참고용, 방문견적 후 확정)';
+    smsEl.href = 'sms:01074047690?body=' + encodeURIComponent(body);
+
+    if (flash) flashResult();
+  }
+  function setType(type, defaultArea){
+    if (!TYPES[type]) return;
+    state.type = type;
+    if (defaultArea) area.value = clampArea(defaultArea);
+    render(true);
+  }
+
+  root.addEventListener('click', function(e){
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var sb = el.closest('.situ[data-type]');
+    if (sb) { setType(sb.getAttribute('data-type'), sb.getAttribute('data-area')); return; }
+    var pc = el.closest('.calc-pchip[data-type]');
+    if (pc) { setType(pc.getAttribute('data-type'), pc.getAttribute('data-area')); return; }
+    var qb = el.closest('.calc-q');
+    if (qb) { area.value = clampArea(qb.getAttribute('data-area')); render(false); }
+  });
+  area.addEventListener('input', function(){ render(false); });
+  area.addEventListener('change', function(){ render(false); });
+  optInputs.forEach(function(inp){
+    inp.addEventListener('change', function(){ render(true); });
+  });
+
+  render(false);
 })();
 </script>
 </body>
