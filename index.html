@@ -406,7 +406,10 @@ button{font-family:inherit}
 .foot dt{font-size:14.5px;color:var(--faint);line-height:1.55}
 .foot dd{margin:0;font-size:15px;font-weight:600;line-height:1.55;color:var(--white)}
 .foot dd a{display:inline-block;padding:4px 0;font-weight:800;color:var(--amber-hi);text-underline-offset:3px}
-.foot .foot-copy{margin:20px 0 0;font-size:13.5px;color:var(--faint)}
+.foot .foot-links{margin:16px 0 0;font-size:14px;color:var(--faint)}
+.foot .foot-links a{color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.foot .foot-links a:active{color:var(--amber-hi)}
+.foot .foot-copy{margin:12px 0 0;font-size:13.5px;color:var(--faint)}
 
 /* ── 고정 하단 통화 바 ── */
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(9,19,31,.97);border-top:1px solid rgba(217,142,43,.5);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.35)}
@@ -1026,6 +1029,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
       <div><dt>대표전화</dt><dd><a href="tel:1588-2862">1588-2862</a></dd></div>
       <div><dt>직통</dt><dd><a href="tel:010-7404-7690">010-7404-7690</a></dd></div>
     </dl>
+    <p class="foot-links"><a href="privacy.html">개인정보처리방침</a></p>
     <p class="foot-copy">© 2027 주식회사 영인산업 — 전국 철거 · 유품정리 · 특수청소</p>
   </div>
 </footer>
