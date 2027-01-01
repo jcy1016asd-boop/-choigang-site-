@@ -348,6 +348,8 @@ button{font-family:inherit}
 .install-ios b{color:var(--white)}
 body.install-visible{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
 body.install-visible .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
+body.install-visible.install-guide{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
+body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inset-bottom))}
 
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -848,7 +850,7 @@ body.install-visible .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
     <button type="button" class="install-btn" id="installBtn" aria-expanded="false">앱 설치</button>
     <button type="button" class="install-x" id="installClose" aria-label="설치 안내 닫기">×</button>
   </div>
-  <p class="install-ios" id="installIos" hidden>Safari 아래 <b>공유(□↑)</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요.</p>
+  <p class="install-ios" id="installIos" hidden>Safari <b>공유(□↑)</b> → <b>홈 화면에 추가</b>를 누르세요</p>
 </aside>
 
 <nav class="callbar" aria-label="바로 전화하기">
@@ -927,6 +929,7 @@ if ('serviceWorker' in navigator) {
     iosNote.hidden = true;
     btn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('install-visible');
+    document.body.classList.remove('install-guide');
   }
 
   /* Android·데스크톱 Chrome: 설치 팝업을 잡아 두었다가 버튼 클릭 시 즉시 실행 */
@@ -961,6 +964,7 @@ if ('serviceWorker' in navigator) {
     if (isIOS) {
       var opening = iosNote.hidden;
       iosNote.hidden = !opening;
+      document.body.classList.toggle('install-guide', opening);
       btn.textContent = opening ? '안내 닫기' : '설치 방법';
       btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
     }
