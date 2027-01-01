@@ -1,0 +1,6 @@
+# 최강미래철거 · (주)영인산업 공식 홈페이지
+# 네이버(Yeti)·다음(Daumoa)·구글(Googlebot) 등 모든 검색 로봇 허용
+User-agent: *
+Allow: /
+
+Sitemap: https://jcy1016asd-boop.github.io/choigang-site/sitemap.xml
