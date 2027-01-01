@@ -1,25 +1,32 @@
 {
   "name": "최강미래철거 · (주)영인산업",
   "short_name": "최강미래철거",
-  "description": "전국 무료 방문견적! 주택·시골집·상가 원상복구, 폐기물 올바로 처리, 유품정리·빈집정리 원스톱. 대표전화 1588-2862",
-  "lang": "ko",
-  "start_url": "./",
-  "scope": "./",
+  "description": "전국 주택·상가·빈집 철거 · 유품정리 무료 방문견적 1588-2862",
+  "lang": "ko-KR",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#12263A",
   "theme_color": "#12263A",
   "icons": [
     {
-      "src": "images/icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "images/icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

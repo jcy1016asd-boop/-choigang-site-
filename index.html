@@ -333,6 +333,22 @@ button{font-family:inherit}
 .cb-sub b{font-size:clamp(16px,4.4vw,21px)}
 .cb:active{transform:translateY(2px)}
 
+/* ── 앱 설치 배너 (PWA) ── */
+.install{position:fixed;left:0;right:0;bottom:calc(75px + env(safe-area-inset-bottom));z-index:65;background:rgba(11,23,37,.98);border-top:1px solid rgba(217,142,43,.55);box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+.install .in{max-width:var(--max);margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.install-ico{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid rgba(248,249,251,.2)}
+.install-txt{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;line-height:1.28}
+.install-txt b{font-size:14px;font-weight:800;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-txt small{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-btn{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:5px;background:var(--amber);color:var(--navy-deep);font-size:13.5px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 #8A5510;transition:transform .07s ease}
+.install-btn:active{transform:translateY(2px);box-shadow:none}
+.install-x{flex:none;width:34px;height:34px;margin:0 -4px 0 -2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:4px}
+.install-x:active{color:var(--white)}
+.install-ios{margin:0;padding:0 14px 10px 58px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--amber-hi)}
+.install-ios b{color:var(--white)}
+body.install-visible{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+body.install-visible .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
+
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
@@ -825,6 +841,16 @@ button{font-family:inherit}
   </div>
 </footer>
 
+<aside class="install" id="installBar" aria-label="앱 설치 안내" hidden>
+  <div class="in">
+    <img class="install-ico" src="icons/icon-192.png" alt="" width="36" height="36">
+    <p class="install-txt"><b>최강미래철거 앱 설치</b><small>홈 화면에 추가하고 바로 전화</small></p>
+    <button type="button" class="install-btn" id="installBtn" aria-expanded="false">앱 설치</button>
+    <button type="button" class="install-x" id="installClose" aria-label="설치 안내 닫기">×</button>
+  </div>
+  <p class="install-ios" id="installIos" hidden>Safari 아래 <b>공유(□↑)</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요.</p>
+</aside>
+
 <nav class="callbar" aria-label="바로 전화하기">
   <div class="in">
     <a class="cb cb-main" href="tel:1588-2862"><small>무료 상담</small><b>1588-2862</b></a>
@@ -855,6 +881,100 @@ button{font-family:inherit}
     <figcaption class="lb-cap" id="lbCap"></figcaption>
   </figure>
 </div>
+
+<script>
+/* ── 서비스 워커 등록 (설치형 웹앱) ── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+
+/* ── 앱 설치 배너: Android·Chrome 네이티브 설치 / iOS 홈 화면 추가 안내 ── */
+(function(){
+  'use strict';
+  var bar = document.getElementById('installBar');
+  var btn = document.getElementById('installBtn');
+  var closeBtn = document.getElementById('installClose');
+  var iosNote = document.getElementById('installIos');
+  if (!bar || !btn || !closeBtn || !iosNote) return;
+
+  var DISMISS_KEY = 'choigang-pwa-install-dismiss';
+  var DISMISS_MS = 14 * 24 * 60 * 60 * 1000; /* 닫으면 2주간 다시 띄우지 않음 */
+  var deferredPrompt = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function isStandalone(){
+    try {
+      if (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (e) {}
+    return navigator.standalone === true;
+  }
+  function isDismissed(){
+    try {
+      var t = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+      return !!t && (Date.now() - t) < DISMISS_MS;
+    } catch (e) { return false; }
+  }
+  function showBar(){
+    if (isStandalone() || isDismissed()) return;
+    bar.hidden = false;
+    document.body.classList.add('install-visible');
+  }
+  function hideBar(){
+    bar.hidden = true;
+    iosNote.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('install-visible');
+  }
+
+  /* Android·데스크톱 Chrome: 설치 팝업을 잡아 두었다가 버튼 클릭 시 즉시 실행 */
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    showBar();
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    hideBar();
+  });
+
+  /* iOS Safari: 설치 팝업 API가 없어 공유 → 홈 화면에 추가 안내를 토글 */
+  if (isIOS && !isStandalone()) {
+    btn.textContent = '설치 방법';
+    showBar();
+  }
+
+  btn.addEventListener('click', function(){
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function') {
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      try { p.prompt(); } catch (e) {}
+      if (p.userChoice && typeof p.userChoice.then === 'function') {
+        p.userChoice.then(hideBar, hideBar);
+      } else {
+        hideBar();
+      }
+      return;
+    }
+    if (isIOS) {
+      var opening = iosNote.hidden;
+      iosNote.hidden = !opening;
+      btn.textContent = opening ? '안내 닫기' : '설치 방법';
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+  });
+
+  closeBtn.addEventListener('click', function(){
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+    hideBar();
+  });
+
+  /* 이미 앱(standalone)으로 열려 있으면 절대 표시하지 않음 */
+  if (isStandalone()) hideBar();
+})();
+</script>
 
 <script>
 (function(){
