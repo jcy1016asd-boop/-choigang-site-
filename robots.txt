@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jcy1016asd-boop.github.io/choigang-site/sitemap.xml
+Sitemap: https://jcy1016asd-boop.github.io/-choigang-site-/sitemap.xml
