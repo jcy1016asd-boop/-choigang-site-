@@ -421,6 +421,7 @@ body.install-visible.install-guide .foot{padding-bottom:calc(168px + env(safe-ar
     <button type="button" class="chip" data-kind="cat" data-val="폐기물" aria-pressed="false">폐기물</button>
     <button type="button" class="chip" data-kind="cat" data-val="이사/폐기물" aria-pressed="false">이사/폐기물</button>
     <button type="button" class="chip" data-kind="cat" data-val="유품정리" aria-pressed="false">유품정리</button>
+    <button type="button" class="chip" data-kind="cat" data-val="특수청소" aria-pressed="false">특수청소</button>
     <button type="button" class="chip" data-kind="cat" data-val="고물수거" aria-pressed="false">고물수거</button>
   </div>
 </div>
@@ -641,13 +642,31 @@ if ('serviceWorker' in navigator) {
   };
   var STATUS_KEYS = ['wait', 'assign', 'done'];
   var REGIONS = ['서울·경기', '충청', '전라', '경상', '강원'];
-  var CATS = ['철거', '폐기물', '이사/폐기물', '유품정리', '고물수거'];
+  var CATS = ['철거', '폐기물', '이사/폐기물', '유품정리', '특수청소', '고물수거'];
   /* 문자 배차 버튼: 'copy' = 문자 문구를 복사해 문자 앱에 붙여넣기(미니앱 화면은 sms: 주소를 열지 못함),
      'link' = sms: 주소로 문자 앱을 바로 열기(외부 웹 버전) */
   var SMS_MODE = 'link';
 
-  /* 오늘 실제 접수된 16건 — 구/동(·단지명)까지만 (상세 번지·개인정보 없음) — 최신 오더가 위 */
+  /* 오늘 실제 접수된 19건 — 구/동(·단지명)까지만 (상세 번지·개인정보 없음) — 최신 오더가 위 */
   var SEED = [
+    {
+      id: 'CG-0102-19', region: '충청', addr: '충북 청주시 흥덕구 비하동', cat: '특수청소',
+      item: '14.5평 투베이 오피스텔 강아지·고양이 털 제거 특수청소 (전출 날짜 미정 · 견적 먼저 문의 · 사진 1장)',
+      conds: ['14.5평 투베이 오피스텔', '반려동물 털 제거', '전출 날짜 미정 · 견적 먼저 문의'],
+      when: '1/4(월)·1/5(화)·1/6(수) 오전 10:00 (41시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
+    {
+      id: 'CG-0102-18', region: '서울·경기', addr: '경기 광명시 광명동', cat: '철거',
+      item: '1층 치킨 상가 철거 (사진 7장)',
+      conds: ['1층 상가'],
+      when: '1/3(일)·1/4(월)·1/5(화) 오후 6:40 (26시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
+    {
+      id: 'CG-0102-17', region: '경상', addr: '부산 금정구 구서동', cat: '특수청소',
+      item: '특수청소 요청 (상세 내용 상담 필요)',
+      conds: ['상세 상담 후 확정'],
+      when: '1/2(토) 오후 6:40 (2시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
     {
       id: 'CG-0102-16', region: '서울·경기', addr: '서울 성동구 성수동2가', cat: '폐기물',
       item: '슈퍼싱글 침대 프레임·매트리스 방문 수거 (계단 이동 · 사진 1장)',
