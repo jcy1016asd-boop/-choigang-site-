@@ -212,7 +212,14 @@ button{font-family:inherit}
 .foot .rules p{margin:0}
 .foot .rules p + p{margin-top:5px}
 .foot a{color:var(--amber-hi);font-weight:800;text-decoration:none}
+.foot .biz{margin-top:12px;background:var(--navy-deep);border:1px solid var(--line-soft);border-top:2px solid rgba(245,166,35,.55);border-radius:12px;padding:12px 14px}
+.foot .biz-title{margin:0 0 7px;font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.3px}
+.foot .biz dl{margin:0;display:grid;gap:5px}
+.foot .biz dl div{display:grid;grid-template-columns:88px 1fr;gap:8px;align-items:start}
+.foot .biz dt{font-size:12px;font-weight:700;color:#8FA2B8;line-height:1.6}
+.foot .biz dd{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.6;overflow-wrap:anywhere}
 .foot .copy{margin:12px 0 0;text-align:center;color:#8FA2B8}
+.foot .copy a{white-space:nowrap}
 
 /* ── 바닥 시트(상세·새 오더) ── */
 .backdrop{position:fixed;inset:0;z-index:40;background:rgba(3,8,15,.74);animation:fadeIn .18s ease-out}
@@ -392,6 +399,17 @@ button{font-family:inherit}
     <p><b>파트너 기사님 안내</b> — 오더를 누르고 <b>전화 배차(1588-2862)</b> 또는 <b>문자 배차 신청(010-7404-7690)</b>으로 가능 여부를 알려 주세요.</p>
     <p>배차 확정은 전화·문자 확인 후에 확정됩니다. 상세 번지·고객 연락처는 배차 확정 후 안내합니다.</p>
     <p>상태 버튼(배차대기 / 배차중 / 완료)은 기사님 진행 상황 기록용입니다.</p>
+  </div>
+  <div class="biz" aria-label="사업자 정보">
+    <p class="biz-title">사업자 정보</p>
+    <dl>
+      <div><dt>상호</dt><dd>주식회사 영인산업 (최강미래철거)</dd></div>
+      <div><dt>대표자</dt><dd>장철영</dd></div>
+      <div><dt>사업자등록번호</dt><dd>235-81-02205</dd></div>
+      <div><dt>사업장 주소</dt><dd>경기도 화성시 효행구 융건로106번길 41 (배양동)</dd></div>
+      <div><dt>대표전화</dt><dd><a href="tel:15882862">1588-2862</a></dd></div>
+      <div><dt>직통</dt><dd><a href="tel:01074047690">010-7404-7690</a></dd></div>
+    </dl>
   </div>
   <p class="copy">© 2027 주식회사 영인산업 (최강미래철거) · <a href="tel:15882862">1588-2862</a> · <a href="sms:01074047690">010-7404-7690</a><br><a href="index.html">홈</a> · <a href="blog.html">현장소식</a> · <a href="privacy.html">개인정보처리방침</a></p>
 </footer>
