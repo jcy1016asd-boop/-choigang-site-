@@ -154,6 +154,10 @@ button{font-family:inherit}
 .btn-calc small{margin-top:3px;font-size:13.5px;font-weight:700;color:var(--body-text)}
 .btn-calc .arr{flex:none;font-family:var(--display);font-weight:400;font-size:24px;line-height:1;color:var(--amber-hi)}
 .btn-calc:active{transform:translateY(2px);background:rgba(217,142,43,.24)}
+.btn-daangn{grid-column:1/-1;background:#FF6F0F;color:var(--navy-deep);box-shadow:0 5px 0 #A84900;gap:8px}
+.btn-daangn b{font-size:20px}
+.btn-daangn small{font-size:13px;font-weight:800;color:#3A1800}
+.btn-daangn:active{transform:translateY(3px);box-shadow:0 2px 0 #A84900}
 
 /* ── 신뢰 숫자 바 ── */
 .trust{background:var(--navy-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -426,7 +430,7 @@ button{font-family:inherit}
 
 /* ── 고정 하단 통화 바 ── */
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(9,19,31,.97);border-top:1px solid rgba(217,142,43,.5);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.35)}
-.callbar .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.callbar .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .cb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:6px 4px;border-radius:6px;text-decoration:none;line-height:1.18;transition:transform .07s ease}
 .cb small{font-size:12.5px;font-weight:700;letter-spacing:.01em}
 .cb b{font-family:var(--display);font-weight:400;letter-spacing:.01em;white-space:nowrap}
@@ -434,7 +438,10 @@ button{font-family:inherit}
 .cb-main b{font-size:clamp(20px,5.2vw,23px)}
 .cb-sub{background:transparent;border:1.5px solid rgba(248,249,251,.78);color:var(--white)}
 .cb-sub small{color:#E3E9F0}
-.cb-sub b{font-size:clamp(16px,4.4vw,21px)}
+.cb-sub b{font-size:clamp(14.5px,4vw,21px)}
+.cb-dd{width:68px;gap:1px;background:#FF6F0F;color:var(--navy-deep)}
+.cb-dd .ico{font-size:20px;line-height:1}
+.cb-dd small{font-size:11.5px;font-weight:800;color:var(--navy-deep);letter-spacing:0}
 .cb:active{transform:translateY(2px)}
 
 /* ── 앱 설치 배너 (PWA) ── */
@@ -620,6 +627,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
     <div class="cta">
       <a class="btn btn-call" href="tel:1588-2862"><b>1588-2862</b><small>무료 상담</small></a>
       <a class="btn btn-direct" href="tel:010-7404-7690"><small>직통</small><b>010-7404-7690</b></a>
+      <a class="btn btn-daangn" href="https://www.daangn.com/kr/local-profile/20391442/" target="_blank" rel="noopener"><b>💬 당근으로 채팅 문의</b><small>당근 비즈프로필</small></a>
       <a class="btn btn-calc" href="#calculator"><span class="txt"><b>30초 참고 견적 계산기</b><small>눌러서 예상 금액 바로 보기</small></span><span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1063,6 +1071,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
       <div><dt>소재지</dt><dd>경기도 화성시 효행구 융건로106번길 41 (배양동)</dd></div>
       <div><dt>대표전화</dt><dd><a href="tel:1588-2862">1588-2862</a></dd></div>
       <div><dt>직통</dt><dd><a href="tel:010-7404-7690">010-7404-7690</a></dd></div>
+      <div><dt>당근 채팅</dt><dd><a href="https://www.daangn.com/kr/local-profile/20391442/" target="_blank" rel="noopener">당근 비즈프로필로 채팅 문의</a></dd></div>
     </dl>
     <p class="foot-links"><a href="blog.html">현장소식</a> · <a href="dispatch.html">파트너 콜판</a> · <a href="https://www.youtube.com/@choigang1588" target="_blank" rel="noopener noreferrer">유튜브</a> · <a href="privacy.html">개인정보처리방침</a></p>
     <p class="foot-copy">© 2027 주식회사 영인산업 — 전국 철거 · 유품정리 · 특수청소</p>
@@ -1083,6 +1092,7 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
   <div class="in">
     <a class="cb cb-main" href="tel:1588-2862"><small>무료 상담</small><b>1588-2862</b></a>
     <a class="cb cb-sub" href="tel:010-7404-7690"><small>직통</small><b>010-7404-7690</b></a>
+    <a class="cb cb-dd" href="https://www.daangn.com/kr/local-profile/20391442/" target="_blank" rel="noopener" aria-label="당근 비즈프로필 채팅 문의"><span class="ico" aria-hidden="true">💬</span><small>당근 문의</small></a>
   </div>
 </nav>
 
