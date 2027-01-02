@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "kr.co.yeongin.choigang",
-        "sha256_cert_fingerprints": ["8C:90:3F:2E:8D:43:10:4C:38:B7:43:63:9D:58:31:69:D7:B6:19:26:4B:81:C3:1C:59:04:63:66:86:52:28:94"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.yeongin.choigang",
+      "sha256_cert_fingerprints": [
+        "8C:90:3F:2E:8D:43:10:4C:38:B7:43:63:9D:58:31:69:D7:B6:19:26:4B:81:C3:1C:59:04:63:66:86:52:28:94"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.yeongin.choigang.dispatch",
+      "sha256_cert_fingerprints": [
+        "66:5F:1B:0B:71:3B:FD:0B:AC:1E:91:B0:20:C7:5E:DC:02:8F:06:81:07:90:81:CA:23:F9:09:49:30:0D:04:40"
+      ]
+    }
+  }
+]
