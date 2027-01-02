@@ -300,6 +300,9 @@ button{font-family:inherit}
 .ptags li.key{border-color:rgba(217,142,43,.6);background:rgba(217,142,43,.1);color:var(--white)}
 .pnote{margin:16px 0 0;padding-top:14px;border-top:1px dashed rgba(248,249,251,.2);font-size:14.5px;line-height:1.6;color:var(--muted)}
 .pnote a{color:var(--amber-hi);font-weight:800;text-underline-offset:3px}
+.pcard-call{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:56px;margin-top:14px;padding:8px 14px;border-radius:6px;background:var(--amber);color:var(--navy-deep);text-decoration:none;font-weight:800;font-size:15px;line-height:1.2;box-shadow:0 5px 0 #8A5510;transition:transform .08s ease,box-shadow .08s ease}
+.pcard-call b{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.01em;white-space:nowrap}
+.pcard-call:active{transform:translateY(3px);box-shadow:0 2px 0 #8A5510}
 
 /* ── 06 견적 체크리스트 ── */
 .form{display:grid;gap:20px}
@@ -1049,7 +1052,8 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
         <li>관로작업</li>
         <li>기타</li>
       </ul>
-      <p class="pnote">동훈인테리어 관련 문의는 최강미래철거 대표번호 <a href="tel:1588-2862">1588-2862</a>로 연락 주세요.</p>
+      <p class="pnote">동훈인테리어 문의: <a href="tel:01050848091">010-5084-8091</a></p>
+      <a class="pcard-call" href="tel:01050848091" aria-label="동훈인테리어 010-5084-8091 바로 전화하기"><b>010-5084-8091</b><small>동훈인테리어 전화 문의</small></a>
     </article>
   </div>
 </section>
