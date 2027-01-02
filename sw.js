@@ -1,7 +1,7 @@
 /* 최강미래철거 · (주)영인산업 — 설치형 웹앱(PWA) 서비스 워커 */
 'use strict';
 
-var CACHE_NAME = 'choigang-pwa-v4';
+var CACHE_NAME = 'choigang-pwa-v5';
 var CACHE_PREFIX = 'choigang-pwa-';
 
 /* 설치 시 미리 받아 둘 핵심 파일 */
@@ -9,6 +9,7 @@ var PRECACHE_URLS = [
   './',
   'index.html',
   'blog.html',
+  'dispatch.html',
   'privacy.html',
   'site.webmanifest',
   'logo.png',
