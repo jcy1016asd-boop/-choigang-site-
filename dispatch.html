@@ -107,6 +107,19 @@ button{font-family:inherit}
 .callbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--amber-deep)}
 .callbtn .small{font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:0}
 
+/* ── 파트너 수수료 공지 바 ── */
+.notice{max-width:var(--max);margin:0 auto;padding:12px 16px 0}
+.notice p{
+  margin:0;padding:11px 14px;border-radius:12px;
+  border:1.5px solid var(--amber);background:rgba(245,166,35,.14);
+  color:var(--white);font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-.1px;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.notice .n-ico{display:inline-block;margin-right:2px}
+.notice b{color:var(--amber-hi);font-weight:800}
+.notice strong{color:var(--amber-hi);font-family:var(--num);font-size:20px;font-weight:700;letter-spacing:.4px;line-height:1}
+.notice .n-zero{color:var(--amber-hi);font-weight:800}
+
 /* ── LIVE 띠 ── */
 .live{max-width:var(--max);margin:0 auto;padding:11px 16px 0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:15px;font-weight:700;color:var(--muted)}
 .live .lamp{width:11px;height:11px;border-radius:50%;background:var(--green);flex:0 0 auto;animation:pulse 1.7s ease-out infinite}
@@ -232,6 +245,7 @@ button{font-family:inherit}
 .dl > div:last-child{border-bottom:0}
 .dl dt{font-size:14px;font-weight:800;color:var(--amber);padding-top:3px;letter-spacing:.2px}
 .dl dd{margin:0;font-size:17px;font-weight:700;color:var(--white);line-height:1.45}
+.d-feefee{margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1px solid rgba(245,166,35,.45);background:rgba(245,166,35,.1);font-size:14px;font-weight:800;color:var(--amber-hi);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .mini-label{margin:16px 0 0;font-size:14px;font-weight:800;color:var(--amber);letter-spacing:.2px}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .statbtn{
@@ -325,6 +339,10 @@ button{font-family:inherit}
     </a>
   </div>
 </header>
+
+<div class="notice" role="note" aria-label="파트너 수수료 공지">
+  <p><span class="n-ico" aria-hidden="true">📢</span> <b>파트너 공지</b> · 배차·소개 수수료: 작업 성사 시 최종 금액의 <strong>10%</strong> <span class="n-zero">(미성사 시 0원)</span></p>
+</div>
 
 <p class="live" aria-live="off">
   <i class="lamp" aria-hidden="true"></i>
@@ -673,6 +691,7 @@ button{font-family:inherit}
         '<div><dt>희망 일시</dt><dd>' + esc(o.when || '협의') + '</dd></div>' +
         '<div><dt>금액</dt><dd>' + esc(o.price || '협의/견적') + '</dd></div>' +
       '</dl>' +
+      '<p class="d-feefee">※ 성사 시 배차·소개 수수료 10% (미성사 0원 · 정산 별도 협의)</p>' +
       '<p class="mini-label">오더 상태 — 기사님 진행 상황</p>' +
       '<div class="statgrid" role="group" aria-label="오더 상태 변경">' + statBtns + '</div>' +
       '<div class="acts">' +
