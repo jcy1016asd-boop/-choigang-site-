@@ -209,6 +209,19 @@ button{font-family:inherit}
 .badges li svg{flex:none;width:16px;height:16px;color:var(--amber)}
 .cert-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--faint)}
 @media (min-width:820px){.cert-wrap{grid-template-columns:340px 1fr;align-items:start;gap:28px}}
+/* ── 03-2 성장형 자격 타임라인 ── */
+.tl-block{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.tl-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,5.6vw,30px);line-height:1.2;color:var(--white)}
+.tl-title span{display:inline-block;margin-left:6px;font-size:.64em;letter-spacing:.03em;color:var(--amber-hi);white-space:nowrap}
+.tl-wrap{display:grid;gap:18px;margin-top:16px}
+.tl-shot{max-width:520px}
+.tl-shot img{aspect-ratio:4/5;object-fit:cover}
+.tl-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.tl-list li{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;padding:10px 12px;background:var(--plate);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:5px}
+.tl-list b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;letter-spacing:.01em;color:var(--amber-hi)}
+.tl-list span{font-size:15px;font-weight:700;line-height:1.5;color:var(--white)}
+.tl-list span small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;line-height:1.45;color:var(--faint)}
+@media (min-width:820px){.tl-wrap{grid-template-columns:340px 1fr;align-items:start;gap:28px}.tl-shot{max-width:340px}}
 
 /* ── 04 절차 ── */
 .steps{list-style:none;margin:0;padding:0}
@@ -732,6 +745,27 @@ body.install-visible.install-guide .toast{bottom:calc(178px + env(safe-area-inse
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>사회복지사 2급</li>
         </ul>
         <p class="cert-note">※ 요약 카드 속 개인정보는 모두 가림 처리되어 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="tl-block" aria-labelledby="h-timeline">
+      <h3 class="tl-title" id="h-timeline">성장형 자격 타임라인 <span>1993 → 2026</span></h3>
+      <p class="sec-lead">1993년 지게차운전기능사로 시작해 2026년 장례지도사·타워크레인운전기능사까지, 연도별로 취득한 국가기술자격·전문자격·면허를 한눈에 정리했습니다.</p>
+      <div class="tl-wrap">
+        <button type="button" class="shot tl-shot" data-full="images/cert-timeline-2027.png" data-cap="27년 현장 경력 · 자격 성장 타임라인 (1993~2026)" aria-label="자격 성장 타임라인 크게 보기">
+          <img src="images/cert-timeline-2027.png" alt="자격 성장 타임라인: 1993 지게차운전기능사, 1994 굴착기·불도저·화학분석기능사, 1999 건설기계조종사 면허 6종, 2019 사회복지사 2급, 2025 유품정리사·특수청소관리사, 2026 장례지도사·기중기·로더·타워크레인운전기능사" width="1080" height="1350" loading="lazy">
+          <span class="cap">27년 현장 경력 · 자격 성장 타임라인 (1993~2026)</span>
+          <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
+        </button>
+        <ol class="tl-list" aria-label="연도별 취득 자격·면허">
+          <li><b>1993</b><span>지게차운전기능사<small>국가기술자격 · 첫 자격 취득</small></span></li>
+          <li><b>1994</b><span>굴착기운전기능사 · 불도저운전기능사 · 화학분석기능사<small>국가기술자격 3종</small></span></li>
+          <li><b>1999</b><span>건설기계조종사 면허<small>1999년 첫 발급 · 현재 6종(불도저·굴착기·지게차·로더·기중기·타워크레인)</small></span></li>
+          <li><b>2019</b><span>사회복지사 2급<small>보건복지부장관</small></span></li>
+          <li><b>2025</b><span>유품정리사 · 특수청소관리사<small>KELSA 한국엔딩라이프지원협회</small></span></li>
+          <li><b>2026</b><span>장례지도사 · 기중기운전기능사 · 로더운전기능사 · 타워크레인운전기능사<small>서울특별시장 · 국가기술자격 3종</small></span></li>
+          <li><b>면허</b><span>자동차운전면허 1종 대형 · 특수(대형견인·구난차) · 2종 소형<small>취득 연도 미확인 · 보유 면허</small></span></li>
+        </ol>
       </div>
     </div>
   </div>
