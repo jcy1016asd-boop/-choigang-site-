@@ -1,0 +1,35 @@
+{
+  "name": "최강 1588-2862 상생 콜판",
+  "short_name": "최강 콜판",
+  "description": "전국 철거·폐기물·유품정리·고물수거 파트너 기사님을 위한 최강 1588-2862 상생 콜판. 오늘 접수된 오더를 보고 전화 1588-2862로 바로 배차 신청하세요.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "id": "/dispatch.html",
+  "start_url": "./dispatch.html",
+  "scope": "./dispatch.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#12263A",
+  "background_color": "#12263A",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/dispatch-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/dispatch-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/dispatch-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

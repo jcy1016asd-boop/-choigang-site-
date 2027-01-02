@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D1B2A">
+<meta name="theme-color" content="#12263A">
 <title>최강 1588-2862 파트너 콜판 | 최강미래철거 · (주)영인산업</title>
 <meta name="description" content="전국 철거·폐기물·유품정리·고물수거 파트너 기사님을 위한 최강 1588-2862 파트너 콜판. 오늘 접수된 오더를 보고 전화 1588-2862 또는 문자 010-7404-7690으로 바로 배차 신청하세요.">
 <meta name="robots" content="index, follow">
@@ -16,14 +16,20 @@
 <meta property="og:url" content="https://xn--939aug191a8leg7ye6a.kr/dispatch.html">
 <meta property="og:image" content="https://xn--939aug191a8leg7ye6a.kr/images/dispatch-logo.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/dispatch-icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/dispatch-icon-192.png">
+<link rel="manifest" href="./dispatch.webmanifest">
+<meta name="application-name" content="최강 콜판">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="최강 콜판">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<!-- 최강미래철거 파트너 콜판 (외부 기사님 공개용) -->
+<!-- 최강미래철거 파트너 콜판 (외부 기사님 공개용 · 설치형 PWA) -->
 <style>
 /* ─────────────────────────────────────────────────────────────
    이 페이지는 트럭 운전석 앞유리에 걸린 ‘전국 화물 콜판 LED 전광판’이다.
@@ -339,6 +345,21 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+/* ── 설치형 앱(PWA) 설치 배너 ── */
+.install{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(8,19,32,.98);border-top:1px solid rgba(245,166,35,.55);box-shadow:0 -6px 18px rgba(0,0,0,.42);animation:fadeIn .2s ease-out}
+.install .in{max-width:var(--max);margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.install-ico{flex:none;width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.2);object-fit:cover}
+.install-txt{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;line-height:1.28}
+.install-txt b{font-size:14.5px;font-weight:800;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-txt small{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-x{flex:none;width:36px;height:36px;margin:0 -4px 0 -2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:6px}
+.install-x:active{color:var(--white)}
+.install-btn{flex:0 0 100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:var(--amber);color:var(--navy-deep);font-family:var(--sans);font-size:15.5px;font-weight:800;line-height:1.2;letter-spacing:-.2px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 var(--amber-deep);transition:transform .07s ease,box-shadow .07s ease}
+.install-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--amber-deep)}
+.install-ios{flex:0 0 100%;margin:0;padding:0 2px 2px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--amber-hi)}
+.install-ios b{color:var(--white)}
+body.install-visible .foot{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+body.install-visible.install-guide .foot{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -413,6 +434,16 @@ button{font-family:inherit}
   <div class="list" id="list" aria-label="접수 오더 목록"></div>
   <p class="sr-only" id="announce" aria-live="polite"></p>
 </main>
+
+<aside class="install" id="installBar" aria-label="콜판 앱 설치 안내" hidden>
+  <div class="in">
+    <img class="install-ico" src="icons/dispatch-icon-192.png" alt="" width="38" height="38">
+    <p class="install-txt"><b>최강 콜판 앱</b><small>홈 화면에 추가하면 오더 확인·전화 배차가 한 번에</small></p>
+    <button type="button" class="install-x" id="installClose" aria-label="설치 안내 닫기">×</button>
+    <button type="button" class="install-btn" id="installBtn">📲 콜판 앱으로 홈 화면에 설치</button>
+    <p class="install-ios" id="installIos" hidden>Safari <b>공유(□↑)</b> → <b>홈 화면에 추가</b>를 누르면 홈 화면에 콜판 앱이 설치됩니다</p>
+  </div>
+</aside>
 
 <footer class="foot">
   <div class="rules">
@@ -491,6 +522,105 @@ button{font-family:inherit}
 </section>
 
 <script>
+/* ── 서비스 워커 등록 (설치형 웹앱) ── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+
+/* ── 앱 설치 배너: Android·Chrome 네이티브 설치 / iOS Safari 홈 화면 추가 안내 ── */
+(function(){
+  'use strict';
+  var bar = document.getElementById('installBar');
+  var btn = document.getElementById('installBtn');
+  var closeBtn = document.getElementById('installClose');
+  var iosNote = document.getElementById('installIos');
+  if (!bar || !btn || !closeBtn || !iosNote) return;
+
+  var DISMISS_KEY = 'choigang-dispatch-install-dismiss';
+  var DISMISS_MS = 14 * 24 * 60 * 60 * 1000; /* 닫으면 14일간 다시 띄우지 않음 */
+  var deferredPrompt = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function isStandalone(){
+    try {
+      if (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (e) {}
+    return navigator.standalone === true;
+  }
+  function isDismissed(){
+    try {
+      var t = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+      return !!t && (Date.now() - t) < DISMISS_MS;
+    } catch (e) { return false; }
+  }
+  function showBar(){
+    if (isStandalone() || isDismissed()) return;
+    bar.hidden = false;
+    document.body.classList.add('install-visible');
+  }
+  function hideBar(){
+    bar.hidden = true;
+    document.body.classList.remove('install-visible');
+    document.body.classList.remove('install-guide');
+  }
+
+  /* Android·데스크톱 Chrome: 설치 팝업을 잡아 두었다가 버튼 클릭 시 즉시 실행 */
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    showBar();
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    hideBar();
+  });
+
+  /* iOS Safari: 설치 팝업 API가 없어 공유 → 홈 화면에 추가 안내를 토글로 보여 준다 */
+  if (isIOS && !isStandalone()) showBar();
+
+  btn.addEventListener('click', function(){
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function') {
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      try { p.prompt(); } catch (e) {}
+      if (p.userChoice && typeof p.userChoice.then === 'function') {
+        p.userChoice.then(hideBar, hideBar);
+      } else {
+        hideBar();
+      }
+      return;
+    }
+    if (isIOS) {
+      var opening = iosNote.hidden;
+      iosNote.hidden = !opening;
+      document.body.classList.toggle('install-guide', opening);
+      return;
+    }
+    /* 프롬프트를 못 잡은 경우: 브라우저 메뉴 설치 안내를 토글로 보여 준다 */
+    if (iosNote.hidden) {
+      iosNote.innerHTML = '브라우저 메뉴(<b>⋮</b>) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요';
+      iosNote.hidden = false;
+      document.body.classList.add('install-guide');
+    } else {
+      iosNote.hidden = true;
+      document.body.classList.remove('install-guide');
+    }
+  });
+
+  closeBtn.addEventListener('click', function(){
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+    hideBar();
+  });
+
+  /* 이미 앱(standalone)으로 열려 있으면 표시하지 않음 */
+  if (isStandalone()) hideBar();
+})();
+</script>
+
+<script>
 (function () {
   'use strict';
 
@@ -516,8 +646,20 @@ button{font-family:inherit}
      'link' = sms: 주소로 문자 앱을 바로 열기(외부 웹 버전) */
   var SMS_MODE = 'link';
 
-  /* 오늘 실제 접수된 7건 — 구/동(·단지명)까지만 (상세 번지·개인정보 없음) — 최신 오더가 위 */
+  /* 오늘 실제 접수된 9건 — 구/동(·단지명)까지만 (상세 번지·개인정보 없음) — 최신 오더가 위 */
   var SEED = [
+    {
+      id: 'CG-0102-09', region: '경상', addr: '경남 창원시 의창구 팔용동', cat: '폐기물',
+      item: '가구 1개 비대면 수거 (사진 1장)',
+      conds: [],
+      when: '1/4(월) 오전 9:00 (43시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
+    {
+      id: 'CG-0102-08', region: '충청', addr: '충북 충주시 호암동 (충주호암한신더휴아파트)', cat: '폐기물',
+      item: '헌옷수거 (사진 1장)',
+      conds: [],
+      when: '1/2(토) 오후 5:00 (3시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
     {
       id: 'CG-0102-07', region: '경상', addr: '울산 중구 성남동', cat: '철거',
       item: '테이블 철거 (사진 1장)',
