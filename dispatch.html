@@ -106,6 +106,18 @@ button{font-family:inherit}
 }
 .callbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--amber-deep)}
 .callbtn .small{font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:0}
+/* 카카오톡 1:1 오픈채팅 문의 버튼 (노란/골드 포인트) */
+.kakaobtn{
+  margin-top:10px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:54px;border-radius:14px;
+  background:#FEE500;color:#3B1A00;text-decoration:none;
+  font-size:18px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 4px 0 #B59500;
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.kakaobtn:active{transform:translateY(3px);box-shadow:0 1px 0 #B59500}
+.kakaobtn .kk-ico{font-size:20px;line-height:1}
 
 /* ── 파트너 수수료 공지 바 ── */
 .notice{max-width:var(--max);margin:0 auto;padding:12px 16px 0}
@@ -346,6 +358,10 @@ button{font-family:inherit}
       <span>1588-2862</span>
       <span class="small">전화 배차 연결</span>
     </a>
+    <a class="kakaobtn" href="https://open.kakao.com/o/sXoPU83i" target="_blank" rel="noopener noreferrer">
+      <span class="kk-ico" aria-hidden="true">💬</span>
+      <span>카카오톡 실시간 문의 (1:1)</span>
+    </a>
   </div>
 </header>
 
@@ -382,6 +398,7 @@ button{font-family:inherit}
     <button type="button" class="chip" data-kind="cat" data-val="all" aria-pressed="true">전체</button>
     <button type="button" class="chip" data-kind="cat" data-val="철거" aria-pressed="false">철거</button>
     <button type="button" class="chip" data-kind="cat" data-val="폐기물" aria-pressed="false">폐기물</button>
+    <button type="button" class="chip" data-kind="cat" data-val="이사/폐기물" aria-pressed="false">이사/폐기물</button>
     <button type="button" class="chip" data-kind="cat" data-val="유품정리" aria-pressed="false">유품정리</button>
     <button type="button" class="chip" data-kind="cat" data-val="고물수거" aria-pressed="false">고물수거</button>
   </div>
@@ -494,13 +511,25 @@ button{font-family:inherit}
   };
   var STATUS_KEYS = ['wait', 'assign', 'done'];
   var REGIONS = ['서울·경기', '충청', '전라', '경상', '강원'];
-  var CATS = ['철거', '폐기물', '유품정리', '고물수거'];
+  var CATS = ['철거', '폐기물', '이사/폐기물', '유품정리', '고물수거'];
   /* 문자 배차 버튼: 'copy' = 문자 문구를 복사해 문자 앱에 붙여넣기(미니앱 화면은 sms: 주소를 열지 못함),
      'link' = sms: 주소로 문자 앱을 바로 열기(외부 웹 버전) */
   var SMS_MODE = 'link';
 
-  /* 오늘 실제 접수된 5건 — 구/동까지만 (상세 번지·개인정보 없음) */
+  /* 오늘 실제 접수된 7건 — 구/동(·단지명)까지만 (상세 번지·개인정보 없음) — 최신 오더가 위 */
   var SEED = [
+    {
+      id: 'CG-0102-07', region: '경상', addr: '울산 중구 성남동', cat: '철거',
+      item: '테이블 철거 (사진 1장)',
+      conds: [],
+      when: '1/2(토) 오후 3:00 (2시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
+    {
+      id: 'CG-0102-06', region: '서울·경기', addr: '서울 마포구 성산동 (성산시영아파트)', cat: '이사/폐기물',
+      item: '18평 집 큰 이삿짐 포장·이동 + 버릴 물건 폐기물 수거 (사진 3장)',
+      conds: [],
+      when: '1/9(토)·1/10(일)·1/16(토) 오전 10:00 (47시간 후 만료)', price: '협의/견적', status: 'wait'
+    },
     {
       id: 'CG-0102-01', region: '서울·경기', addr: '서울 영등포구 양평동6가', cat: '폐기물',
       item: '삼성 지펠 양문형 냉장고 1대 (내부 청소X·마스크 필요)',
